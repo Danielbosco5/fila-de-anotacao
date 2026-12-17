@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Priorize amostras para revisão humana pela incerteza de um classificador multiclasse.">
+  <title>Fila de Anotação · Daniel Bosco</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="analise.js"></script>
+  <script defer src="interface.js"></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="https://github.com/Danielbosco5" class="brand"><i aria-hidden="true"></i>Daniel Bosco</a>
+      <a class="source" href="https://github.com/Danielbosco5/fila-de-anotacao">Código no GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <small>Aprendizado ativo</small>
+        <h1>Fila de Anotação</h1>
+        <p>Priorize amostras para revisão humana pela incerteza de um classificador multiclasse.</p>
+      </div>
+      <button id="download" class="light">Baixar resultado ↓</button>
+    </div>
+    <div class="grid">
+      <section class="input">
+        <div class="row">
+          <h2><label for="data">Entrada JSON</label></h2>
+          <button class="link" id="restore">Restaurar exemplo</button>
+        </div>
+        <p>Use a ordem das classes para informar as probabilidades de cada item. Cada linha deve somar um.</p>
+        <textarea id="data" spellcheck="false" autocorrect="off" autocapitalize="off" aria-describedby="error"></textarea>
+        <div id="error" role="alert"></div>
+        <div class="row actions">
+          <input type="file" id="file" accept=".json,application/json" hidden>
+          <button class="light" id="import">Abrir arquivo</button>
+          <button id="run">Analisar →</button>
+        </div>
+        <p class="privacy">Cálculo local no navegador · Ctrl + Enter para analisar</p>
+      </section>
+      <div class="result">
+        <div id="metrics" aria-live="polite"></div>
+        <section>
+          <div class="row">
+            <h2>Maior incerteza</h2>
+            <span id="status" role="status"></span>
+          </div>
+          <div id="chart"></div>
+          <div class="scroll"><table></table></div>
+          <p class="note">Entropia normalizada perto de 100% indica uma distribuição quase uniforme. Margem pequena indica disputa entre as duas primeiras classes.</p>
+        </section>
+      </div>
+    </div>
+    <footer>Exemplo com dados fictícios &nbsp; · &nbsp; <a href="https://github.com/Danielbosco5/fila-de-anotacao#como-funciona">Como funciona ↗</a></footer>
+  </main>
+</body>
+</html>
